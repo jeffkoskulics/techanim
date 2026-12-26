@@ -52,9 +52,9 @@ On macOS: `brew install cairo pango pkg-config ffmpeg font-inter`.
 
 ## Rendering on GitHub
 
-Not switched on yet: copy `tools/github-render.yml` to `.github/workflows/render.yml`. After that, every
-push runs the tests and stills. Put `[final]` in the commit message to render 1080p videos to
+Every push runs the tests and stills. Put `[final]` in the commit message to render 1080p videos to
 the `renders` release, or `[bench]` to benchmark the runner into `bench/`.
+The example's final takes 30 s there (4 vCPU), and a whole `[final]` run about 90 s.
 
 ## Example
 

@@ -13,8 +13,7 @@ Read this before writing or changing a scene. It applies to people and to AI age
 4. **Preview.** `python -m techanim preview examples/<name>.py --beats <changed>`. Check motion
    and pacing only.
 5. **Final.** Once, after the preview is approved. Push a commit with `[final]` in its message to
-   render it on GitHub instead,
-   once the workflow is switched on (see README).
+   render it on GitHub instead.
 
 For a change request, edit the beat named in the still's corner and go back to step 3.
 
