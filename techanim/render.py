@@ -95,8 +95,9 @@ def srt(captions):
 def fingerprints(path):
     """One hash per beat, covering everything its frames can depend on.
 
-    That is the library, sibling modules, the scene file outside its beats, the
-    beat itself, and earlier beats back to the last one that cleared the stage.
+    That is the library, the modules and data files the scene uses, the scene file
+    outside its beats, the beat itself, and earlier beats back to the last one that
+    cleared the stage.
     A beat that uses self.something set elsewhere depends on all earlier beats.
     """
     from .story import Story
@@ -107,10 +108,9 @@ def fingerprints(path):
     for body in source.values():
         shared = shared.replace(body, "")
     shared = re.sub(r"beats = \[.*?\]", "", shared, flags=re.S)
-    for f in sorted([*path.parent.glob("*.py"), *Path(__file__).parent.glob("*.py")]):
-        if f != path and f.name not in ("render.py", "__main__.py") \
-                and (f.parent != path.parent or re.search(rf"\b{f.stem}\b", shared)):
-            shared += f.read_text()
+    shared += "".join(f.read_text() for f in sorted(Path(__file__).parent.glob("*.py"))
+                      if f.name not in ("render.py", "__main__.py"))
+    shared += _used_files(path)
     known = {"renderer", "mobjects", "camera", "heading", "caption", *dir(Story)}
     out = {}
     for i, beat in enumerate(cls.beats):
@@ -124,6 +124,25 @@ def fingerprints(path):
         needs = "".join(source[b] for b in cls.beats[first:i + 1])
         out[beat] = hashlib.sha256(f"{i == 0}{shared}{needs}".encode()).hexdigest()[:16]
     return out
+
+
+def _used_files(scene):
+    """Contents of files beside the scene that it names, directly or through another.
+
+    A module counts when its name appears, a data file when its file name does.
+    """
+    beside = {f for f in scene.parent.rglob("*") if f.is_file() and "__pycache__" not in f.parts}
+    todo, used = [scene], {scene}
+    while todo:
+        source = todo.pop().read_text()
+        for f in beside - used:
+            name = f.stem if f.suffix == ".py" else f.name
+            if re.search(rf"\b{re.escape(name)}\b", source):
+                used.add(f)
+                if f.suffix == ".py":
+                    todo.append(f)
+    return "".join(f"{f.relative_to(scene.parent)} {hashlib.sha256(f.read_bytes()).hexdigest()}\n"
+                   for f in sorted(used - {scene}))
 
 
 def main():

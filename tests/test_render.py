@@ -27,6 +27,24 @@ def test_shared_code_rerenders_everything(tmp_path):
     assert len(edited(tmp_path, "S = m.cusum(Z)", "S = m.cusum(Z) + 0")) == 5
 
 
+def test_data_file_behind_a_module_rerenders_everything(tmp_path):
+    for f in SCENE.parent.glob("*.py"):
+        shutil.copy(f, tmp_path)
+    (tmp_path / "cells").mkdir()
+    layout, other = tmp_path / "cells" / "layout.gds", tmp_path / "cells" / "unused.gds"
+    layout.write_bytes(b"\x00\xff one")
+    other.write_bytes(b"\x00\xff one")
+    with open(tmp_path / "cusum_math.py", "a") as f:
+        f.write('\nLAYOUT = "cells/layout.gds"\n')
+    scene = tmp_path / SCENE.name
+    before = render.fingerprints(scene)
+    other.write_bytes(b"two")
+    assert render.fingerprints(scene) == before
+    layout.write_bytes(b"\x00\xff two")
+    after = render.fingerprints(scene)
+    assert all(before[b] != after[b] for b in before)
+
+
 def test_stills_are_complete_and_clean(tmp_path):
     report = render.run_stills(SCENE, tmp_path)
     assert (tmp_path / "stills.png").exists()

@@ -34,5 +34,6 @@ For a change request, edit the beat named in the still's corner and go back to s
 ## Cost
 
 - The tool prints an estimate and refuses above `--budget` CPU seconds (default 900).
-- Beats are cached by what they depend on, so only changed ones render.
+- Beats are cached by what they depend on, so only changed ones render. Keep data files
+  in `examples/` and write each file name out in full, or a change to one goes unnoticed.
 - `python tools/bench.py examples/cusum.py` measures a machine.
