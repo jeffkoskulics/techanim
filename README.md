@@ -37,7 +37,7 @@ python -m techanim final   examples/cusum.py
 | --- | --- | --- |
 | stills | contact sheet, one frame per caption, layout warnings, captions as `.srt` | 3 s |
 | preview | 480p, 15 fps | 21 s, or 9 s after a one-line edit |
-| final | 1080p, 30 fps | 50 s |
+| final | 1080p, 30 fps | 44 s |
 
 Output goes to `build/<scene>/`. How to write scenes: [AUTHORING.md](AUTHORING.md).
 
@@ -52,7 +52,8 @@ On macOS: `brew install cairo pango pkg-config ffmpeg font-inter`.
 
 ## Rendering on GitHub
 
-Every push runs the tests and stills. Put `[final]` in the commit message to render 1080p videos to
+Not switched on yet: copy `tools/github-render.yml` to `.github/workflows/render.yml`. After that, every
+push runs the tests and stills. Put `[final]` in the commit message to render 1080p videos to
 the `renders` release, or `[bench]` to benchmark the runner into `bench/`.
 
 ## Example

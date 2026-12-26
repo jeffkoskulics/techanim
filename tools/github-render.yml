@@ -1,0 +1,57 @@
+name: render
+on: [push, workflow_dispatch]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONWARNINGS: ignore
+      MESSAGE: ${{ github.event.head_commit.message }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: {enable-cache: true, cache-dependency-glob: pyproject.toml}
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libpango1.0-dev libcairo2-dev pkg-config ffmpeg fonts-inter
+          uv venv --python 3.13 .venv
+          uv pip install -q -e ".[test]"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - run: pytest -q
+      - uses: actions/cache@v4
+        with:
+          path: build
+          key: beats-${{ github.sha }}
+          restore-keys: beats-
+      - name: Stills
+        run: for f in $(grep -l "(Story)" examples/*.py); do python -m techanim stills "$f"; done
+      - name: Final
+        if: contains(github.event.head_commit.message, '[final]')
+        run: |
+          gh release view renders >/dev/null 2>&1 || gh release create renders --title "Rendered videos" --notes "Latest 1080p render of each example."
+          for f in $(grep -l "(Story)" examples/*.py); do
+            n=$(basename "$f" .py)
+            python -m techanim final "$f"
+            cp "build/$n/final.mp4" "$n.mp4"; cp "build/$n/captions.srt" "$n.srt"
+            gh release upload renders "$n.mp4" "$n.srt" --clobber
+          done
+      - name: Benchmark
+        if: contains(github.event.head_commit.message, '[bench]')
+        run: |
+          mkdir -p bench
+          python tools/bench.py examples/cusum.py | tee bench/github-actions.txt
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add bench && git commit -qm "Benchmark GitHub runner" && git push -q
+      - uses: actions/upload-artifact@v4
+        with: {name: stills, path: build/*/stills.png, retention-days: 7}
