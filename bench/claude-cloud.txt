@@ -1,0 +1,5 @@
+cpu      Intel(R) Xeon(R) Processor @ 2.10GHz, 2 vCPU
+workers  1:   58.7 s wall,   71.6 CPU s
+workers  2:   43.7 s wall,   73.8 CPU s
+split    draw 8.7 s, video 24.3 s, python 29.7 s of 62.7 s
+bound    free drawing would make this at most 1.16x faster

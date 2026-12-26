@@ -1,0 +1,22 @@
+[project]
+name = "techanim"
+version = "0.1.0"
+description = "Animate technical analysis with Manim: synced plots, equations, cheap render loop"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["manim==0.22.1", "typst", "pillow"]
+
+[project.optional-dependencies]
+examples = ["scipy"]
+test = ["pytest", "scipy"]
+
+[project.scripts]
+techanim = "techanim.render:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["techanim"]
