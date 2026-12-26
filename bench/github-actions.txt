@@ -1,0 +1,6 @@
+cpu      INTEL(R) XEON(R) PLATINUM 8573C, 4 vCPU
+workers  1:   41.1 s wall,   75.3 CPU s
+workers  2:   31.9 s wall,   84.0 CPU s
+workers  4:   30.1 s wall,   95.0 CPU s
+split    draw 8.2 s, video 13.6 s, python 20.6 s of 42.4 s
+bound    free drawing would make this at most 1.24x faster
