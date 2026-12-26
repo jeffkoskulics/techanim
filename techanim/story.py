@@ -71,6 +71,7 @@ class Story(Scene):
         if self.skipping and all(type(a) in SIMPLE for a in animations):
             for a in animations:
                 if type(a) is FadeOut:
+                    self.add(a.mobject)          # a new group takes its members out of the scene
                     self.remove(a.mobject)
                 elif type(a) is not Flash:
                     self.add(a.mobject)

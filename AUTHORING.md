@@ -29,6 +29,8 @@ For a change request, edit the beat named in the still's corner and go back to s
 - Colour by role: `DATA` measured, `MODEL` computed, `ALERT` the thing to notice. One alert at a time.
 - Label curves directly. Units and axis names on every plot.
 - Say when data is simulated or chosen, and end with the assumptions.
+- Particle clouds, glows and textures go in a `Canvas`, drawn from the clock alone so that any frame
+  can be rendered by itself. It costs about 3 times as much per frame as lines and text.
 - Many points are one object: use `panel.dots`, not a loop of `Dot`.
 
 ## Cost

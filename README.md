@@ -56,7 +56,11 @@ Every push runs the tests and stills. Put `[final]` in the commit message to ren
 the `renders` release, or `[bench]` to benchmark the runner into `bench/`.
 The example's final takes 30 s there (4 vCPU), and a whole `[final]` run about 90 s.
 
-## Example
+## Examples
+
+`examples/edge_bloom.py`: why edges look bright in an electron microscope, and why the ground current
+reverses there. Its numbers come from a small Monte Carlo (`edge_bloom_math.py`), checked against
+measured backscatter. Clouds and the tilted block are drawn with `Canvas`.
 
 `examples/cusum.py`: how a CUSUM chart catches a 1σ shift that a 3σ chart misses. The data is
 simulated, with a seed picked to show the average case (`pick_seed`).
