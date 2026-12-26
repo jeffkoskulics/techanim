@@ -9,7 +9,8 @@ dependencies = ["manim==0.22.1", "typst", "pillow"]
 
 [project.optional-dependencies]
 examples = ["scipy"]
-test = ["pytest", "scipy"]
+gds-sem = ["gdstk>=0.9.50", "numpy>=1.26", "scipy>=1.11", "scikit-image>=0.22", "pillow>=10.0"]
+test = ["pytest", "scipy", "techanim[gds-sem]"]
 
 [project.scripts]
 techanim = "techanim.render:main"
@@ -19,4 +20,4 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["techanim"]
+packages = ["techanim", "gds_sem"]
